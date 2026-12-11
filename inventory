@@ -9,3 +9,4 @@ ansible_winrm_server_cert_validation=ignore
 ansible_user=Administrator
 ansible_password=YOUR_PASSWORD
 ansible_shell_type=powershell
+ansiblke
