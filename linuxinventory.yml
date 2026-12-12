@@ -1,0 +1,19 @@
+---
+all:
+  children:
+
+    web:
+      hosts:
+        node1:
+          ansible_host: 10.0.5.14
+        node5:
+          ansible_host: 10.0.3.16
+        node3:
+          ansible_host: 10.0.5.17
+
+    windows:
+      hosts:
+        win1:
+          ansible_host: 10.0.3.10
+        win2:
+          ansible_host: 10.0.3.11
