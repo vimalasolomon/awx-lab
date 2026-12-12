@@ -1,0 +1,4 @@
+ webtech:
+      hosts:
+        node20:
+          ansible_host: 10.0.3.20
