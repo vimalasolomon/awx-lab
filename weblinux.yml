@@ -1,0 +1,12 @@
+---- name: Install a package selected at launch
+  hosts: all
+  become: yes
+  tasks:
+    - name: Install selected package
+      ansible.builtin.dnf:
+        name: "{{ package_name }}"
+        state: present
+    - name: view 
+      debug:
+        msg:
+          - "installed package is {{ package_name }}"
