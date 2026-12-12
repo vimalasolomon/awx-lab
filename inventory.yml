@@ -1,4 +1,9 @@
- webtech:
+---
+all:
+  children:
+    linux:
       hosts:
-        node20:
-          ansible_host: 10.0.3.20
+        server1:
+          ansible_host: 10.0.3.2
+        server2:
+          ansible_host: 10.0.3.3
