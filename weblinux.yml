@@ -7,7 +7,11 @@
       ansible.builtin.dnf:
         name: "{{ package_name }}"
         state: present
+    - name: start service
+      service:
+        name: "{{ srv_name }}"
+        state: restarted 
     - name: view 
       debug:
         msg:
-          - "installed package is {{ package_name }}"
+          - "installed package is {{ package_name }} {{ srv_name }}"
