@@ -1,5 +1,6 @@
----- name: Install a package selected at launch
-  hosts: all
+---
+- name: Install a package selected at launch
+  hosts: web
   become: yes
   tasks:
     - name: Install selected package
