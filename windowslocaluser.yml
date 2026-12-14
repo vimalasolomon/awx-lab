@@ -5,7 +5,8 @@
   tasks:
     - name: Create lab account
       ansible.windows.win_user:
-        name: awx_labuser
+        name: "{{ item }}"
         description: Created by AWX classroom lab
         account_disabled: no
         state: present
+      loop: "{{ userlist }}"
