@@ -1,6 +1,6 @@
 ---
 - name: Create local Windows test user
-  hosts: windows
+  hosts: all
   gather_facts: no
   tasks:
     - name: Create lab account
