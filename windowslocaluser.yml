@@ -1,0 +1,11 @@
+---
+- name: Create local Windows test user
+  hosts: windows
+  gather_facts: no
+  tasks:
+    - name: Create lab account
+      ansible.windows.win_user:
+        name: awx_labuser
+        description: Created by AWX classroom lab
+        account_disabled: no
+        state: present
