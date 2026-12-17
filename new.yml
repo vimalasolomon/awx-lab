@@ -1,1 +1,6 @@
-
+---
+- name: tets
+  hosts: all
+  tasks:
+    - name: show hotsname
+      command: "hostname"
