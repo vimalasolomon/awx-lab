@@ -1,0 +1,15 @@
+---
+- name: Cisco IOS verification
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Get router version
+      cisco.ios.ios_command:
+        commands:
+          - show version
+      register: output
+
+    - name: Display output
+      debug:
+        var: output.stdout_lines
