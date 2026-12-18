@@ -1,15 +1,33 @@
+
 ---
-- name: Cisco IOS verification
-  hosts: all
+- name: Check AWX Execution Environment
+  hosts: localhost
+  connection: local
   gather_facts: false
 
   tasks:
-    - name: Get router version
-      cisco.ios.ios_command:
-        commands:
-          - show version
-      register: output
+    - name: Check Ansible version
+      command: ansible --version
+      register: ansible_result
 
-    - name: Display output
+    - name: Display Ansible version
       debug:
-        var: output.stdout_lines
+        var: ansible_result.stdout_lines
+
+    - name: Check Cisco collection
+      command: ansible-galaxy collection list cisco.ios
+      register: cisco_result
+      ignore_errors: true
+
+    - name: Display Cisco collection
+      debug:
+        var: cisco_result.stdout_lines
+
+    - name: Check Paramiko version
+      command: python -c "import paramiko; print(paramiko.__version__)"
+      register: paramiko_result
+      ignore_errors: true
+
+    - name: Display Paramiko version
+      debug:
+        var: paramiko_result.stdout
